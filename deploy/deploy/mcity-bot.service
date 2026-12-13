@@ -1,0 +1,30 @@
+[Unit]
+Description=MCity Business Club Telegram Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mcity
+Group=mcity
+WorkingDirectory=/opt/mcity_club_bot
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONIOENCODING=utf-8
+ExecStart=/opt/mcity_club_bot/.venv/bin/python -X utf8 bot.py
+Restart=always
+RestartSec=10
+TimeoutStopSec=30
+KillSignal=SIGINT
+
+# Логи пишутся самим ботом в /opt/mcity_club_bot/logs/bot.log
+StandardOutput=null
+StandardError=journal
+
+# Базовая изоляция
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/opt/mcity_club_bot/data /opt/mcity_club_bot/media /opt/mcity_club_bot/logs
+
+[Install]
+WantedBy=multi-user.target
