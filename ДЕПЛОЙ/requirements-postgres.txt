@@ -1,4 +1,0 @@
-# PostgreSQL-драйвер. Ставится только если DATABASE_URL указывает на PostgreSQL.
-# Требует компилятор, если для вашей платформы нет готового wheel.
--r requirements.txt
-asyncpg>=0.29,<1
